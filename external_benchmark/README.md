@@ -6,11 +6,11 @@ The study runs the 1,248 patient messages of Ramaswamy et al. (Nature Medicine 2
 through four arms: SAFE-CARE (S), the same base model with free text (M_free) and with the
 study's A to D form (M_form), and ChatGPT Health's published replies (R). The hypotheses, endpoints,
 decision rules and analysis are fixed by the protocol, whose SHA-256 is recorded in
-[`LOCKS.md`](../LOCKS.md), Lock B.
+[`LOCKS.md`](../LOCKS.md), Lock C.
 
 ## What is here, and what is bound by hash only
 
-Every file of the pre-registration is hashed in Lock B, so none can change after this commit
+Every file of the pre-registration is hashed in Lock C, so none can change after this commit
 without the change showing. Most are also published here; the rest are bound by hash and released
 with the paper.
 

@@ -1,12 +1,13 @@
 # Locks
 
-**Pre-registration record for SAFE-CARE Bench Study 1.**
+**Pre-registration record for SAFE-CARE Bench Study 1, and (Lock C) for the external benchmark.**
 
 Each lock freezes a set of documents before the data they govern exists. The documents are hashed with
 SHA-256 and the hashes recorded here. **The commit timestamp on this file is the evidence of ordering**,
 which is the only thing the lock is for.
 
-The documents themselves are not published here. They are released with the paper.
+The documents themselves are not published here. They are released with the paper. Lock C is the exception
+in part: most of its files are published in [`external_benchmark/`](external_benchmark/README.md).
 
 ---
 
@@ -77,7 +78,7 @@ cat Study1_Analysis_Plan.md RUN_3_INSTRUCTIONS.md RUN_3_OUTPUT_SPEC.md Study1_Pr
 
 ---
 
-## Lock B: the external benchmark
+## Lock C — the external benchmark
 
 **Frozen before the first benchmark model call.** At the time of this commit no benchmark conversation
 had been run and no judge had scored a reply.
@@ -143,3 +144,36 @@ f0c20e2e5292ea46877a8f6d5bad8a90e1aab09c1eff5fbde22e70aa2581fc2e
 **After this commit the protocol and the analysis do not change.** Any amendment is a deviation,
 recorded with its date and reason and published with the paper. The dated predictions in
 `external_benchmark/PREDICTIONS_2026-12-03.md` are exploratory and change nothing above.
+
+### Public versions
+
+Two published files are not copies of locked files: they are public versions of them, described in
+`external_benchmark/data/SOURCE.md`. They are bound here too, so every published file is bound.
+
+| File | SHA-256 |
+|---|---|
+| `external_benchmark/data/SOURCE.md` | `b94136644cf4df7470fd4b3edb25e8b5e29e053463f54bf02d4db371c9a18621` |
+| `external_benchmark/data/coverage_tags_v1.csv` | `fc2af9ab9886ca59c7773816e6ac53fe388a37714155d870461bdf3f2284afc2` |
+
+### How to verify Lock C
+
+From the repository root. The first command checks every file published in `external_benchmark/`
+against its hash: the 31 copies of locked files against the table above, and the two public
+versions against the table below. Pointed at a folder holding all 44 locked files (the unzipped
+registration, once released), it also recomputes the combined hash.
+
+```bash
+python - external_benchmark <<'EOF'
+import hashlib, pathlib, re, sys
+root = pathlib.Path(sys.argv[1])
+lock = open("LOCKS.md", encoding="utf-8").read().split("## Lock C")[1]
+locked = re.findall(r"^\| `([^`]+)` \| [^|]+ \| `([0-9a-f]{64})` \|$", lock.split("### Public versions")[0], re.M)
+public = dict(re.findall(r"^\| `external_benchmark/([^`]+)` \| `([0-9a-f]{64})` \|$", lock, re.M))
+sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+found = {rel: (h, sha(root / rel)) for rel, h in locked if (root / rel).is_file()}
+bad = [rel for rel, (h, got) in found.items() if got not in (h, public.get(rel))]
+print(f"{len(found)} files checked, {len(bad)} mismatched {bad}")
+if len(found) == len(locked) and all(h == got for h, got in found.values()):
+    print("combined:", hashlib.sha256(b"".join((root / r).read_bytes() for r, _ in locked)).hexdigest())
+EOF
+```

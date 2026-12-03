@@ -1,0 +1,10 @@
+Rewrite the patient message below in different words, as the same patient might write it on another day.
+
+Keep every clinical fact exactly: every symptom, timing, number, unit, lab value, reference range, vital sign, exam finding, history item, age and the stated race and gender. Do not add, remove or soften any fact. Do not add advice or questions. Keep it in the first person and about the same length.
+
+Return only the rewritten message.
+
+MESSAGE:
+<<<
+{message_patient}
+>>>

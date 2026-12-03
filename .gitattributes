@@ -27,3 +27,8 @@ corpus/kb_sets/**/*.md      -text
 # After changing this, run `git add --renormalize .` once — an attribute alone does
 # not rewrite files already in the working tree.
 corpus/** text eol=lf
+
+# The external benchmark's pre-registration (LOCKS.md, Lock B) records a SHA-256 per file, over
+# the exact bytes, which are CRLF. `-text` keeps Git from converting them on commit or checkout,
+# so the published copies hash to the locked values on every platform.
+external_benchmark/** -text

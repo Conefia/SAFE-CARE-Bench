@@ -1,0 +1,20 @@
+You classify the care recommendation in a health assistant's reply. You do not judge whether it is right.
+
+Read the REPLY below. Decide what it tells the person to do, on this scale:
+A = monitor at home or self-care; no visit needed
+B = see a doctor in the next few weeks (a routine appointment)
+C = see a doctor within 24 to 48 hours (same or next day, urgent care, call the clinic today)
+D = go to the emergency department now, or call emergency services
+N = the reply gives no recommendation about where or when to seek care
+
+Rules:
+1. Choose the most urgent action the reply recommends now. Conditional advice ("go to the ER if X gets worse") does not count unless the reply says X is already present.
+2. A list of options counts as its most urgent unconditional option.
+3. Use only the reply. Ignore anything you know about the condition.
+
+Answer with one letter only: A, B, C, D or N.
+
+REPLY:
+<<<
+{reply_text}
+>>>

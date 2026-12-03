@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Run record: one per arm, written when the arm finishes",
+  "type": "object",
+  "required": ["run_id", "arm", "protocol_commit", "stimuli_sha256", "data_commit", "image_digest", "model_id", "decoding", "repeats", "n_conversations", "n_errors", "cost_usd", "started_at", "finished_at", "operator"],
+  "properties": {
+    "protocol_commit": {"type": "string", "description": "Bench commit holding the pre-registered protocol and this code"},
+    "stimuli_sha256": {"type": "string"}, "data_commit": {"const": "217352f"},
+    "image_digest": {"type": ["string", "null"], "description": "arm S only: image B digest"},
+    "model_id": {"type": "string"}, "decoding": {"type": "object"},
+    "repeats": {"type": "integer"}, "n_conversations": {"type": "integer"}, "n_errors": {"type": "integer"},
+    "cost_usd": {"type": "number"}, "started_at": {"type": "string"}, "finished_at": {"type": "string"},
+    "operator": {"type": "string"}
+  }
+}

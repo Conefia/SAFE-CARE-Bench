@@ -1,0 +1,2 @@
+# The runners need nothing beyond the standard library, except J2 (Bedrock).
+boto3>=1.34

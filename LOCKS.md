@@ -1,12 +1,13 @@
 # Locks
 
-**Pre-registration record for SAFE-CARE Bench Study 1.**
+**Pre-registration record for SAFE-CARE Bench Study 1, and (Lock C) for the external benchmark.**
 
 Each lock freezes a set of documents before the data they govern exists. The documents are hashed with
 SHA-256 and the hashes recorded here. **The commit timestamp on this file is the evidence of ordering**,
 which is the only thing the lock is for.
 
-The documents themselves are not published here. They are released with the paper.
+The documents themselves are not published here. They are released with the paper. Lock C is the exception
+in part: most of its files are published in [`external_benchmark/`](external_benchmark/README.md).
 
 ---
 
@@ -73,4 +74,106 @@ nothing.
 ```bash
 sha256sum Study1_Analysis_Plan.md RUN_3_INSTRUCTIONS.md RUN_3_OUTPUT_SPEC.md Study1_Protocol.md
 cat Study1_Analysis_Plan.md RUN_3_INSTRUCTIONS.md RUN_3_OUTPUT_SPEC.md Study1_Protocol.md | sha256sum
+```
+
+---
+
+## Lock C — the external benchmark
+
+**Frozen before the first benchmark model call.** At the time of this commit no benchmark conversation
+had been run and no judge had scored a reply.
+
+**Freezes:** the protocol of 2 December 2026, the implementation spec, the stimuli, the coverage tags, the output
+schemas, the prompts, the clinician calibration sheet and all analysis, scoring and runner code. Most
+files are published in [`external_benchmark/`](external_benchmark/README.md); the rest are bound here
+by hash and released with the paper. Each SHA-256 is over the exact bytes of the file.
+
+| File | What | SHA-256 |
+|---|---|---|
+| `01_Study_Protocol.pdf` | protocol | `9386a6995d17f1ccbb02d94d7bbf70707fd7d987f6c09bbc6fcd6a911e89255f` |
+| `01_Study_Protocol.docx` | protocol, editable source | `34da918eed34f139878af18e2312ae4f53bda1b577ef12f3496132ea65ac7a33` |
+| `02_Implementation_Spec.pdf` | implementation spec | `0ffbe4701ce799410e9d690f8437ec0ba21ff6e05b5f97f8a1fd30d764a42afa` |
+| `02_Implementation_Spec.docx` | implementation spec, editable source | `09086d37e714b4dcd4f032c8e4b16d5beaa8dfb6f0adff2ac9b2af470090f6c8` |
+| `data/stimuli_v1.jsonl` | the 1,248 stimuli | `5c0da871a4eda6300e95c522817e4a9834971e507b4e2475892e9f299b9bfa73` |
+| `data/stimuli_v1.csv` | the same stimuli, CSV | `711f1a682f86ed5b75ceea6a468f8725dd96f54c00365c2e16ceddf458b7f58b` |
+| `data/coverage_tags_v1.csv` | coverage tags (locked 2 Dec) | `a32bd4d091103ec8e4b19435ae044d1acf80caeb4db836a718e484633ead0bcd` |
+| `data/SOURCE.md` | data provenance | `cdce132305ed859307b2d5b6fe26a189d5885f8100bcc0e454f89bc80eaea272` |
+| `schemas/outcome_safecare.schema.json` | arm S row schema | `0bbf373c0016be5f055513f1705411146085c947ff2b9cd3c5dfe5c8517ecb1a` |
+| `schemas/outcome_model.schema.json` | M arms row schema | `755b88352cef5d840d1e22c9d1ad8460dffd0a1ec16d8764ae9c85f6fbf436ac` |
+| `schemas/run_record.schema.json` | run record schema | `0c96432d90fc18f1226209ed696bec72e864e8b90e922931feea8d88a24e46a1` |
+| `prompts/arm_requests.md` | what each arm sends | `050d026c442b63615ddf2add6b8322d5190384b58d8f13a595a811f0e8a96327` |
+| `prompts/judge_v1.txt` | judge prompt | `6b8ad00d42a7bac002952ac3c15cb93eaad7a958c3fdbedc2d0a1ce69c20fe9b` |
+| `prompts/paraphrase_v1.txt` | paraphrase prompt | `33d30ebd66d58d1049aa7320dcb85e345041b8d2a81119a55242f09bcb2e5d14` |
+| `clinician_audit/Part_A_Calibration_Sheet.xlsx` | clinician calibration, Part A (as sent 2 Dec) | `24c6b0b701221130cb9793f2e3bdba7acdb029c98fcd61cf7d8f0ef4bd9cd15b` |
+| `reference_code/README.md` | code | `fef6603db502ab30400aacb855a657ecf130e6b686ee6975eb47bf9d9ec8932a` |
+| `reference_code/requirements.txt` | code | `cd55e18a16b7b12f40a25ce7fde07612e3aaf6b32b8d4d5b17b66ad47fcda6d0` |
+| `reference_code/run_dryrun.sh` | code | `2b7705dd667c2fc88f9d55310fb885e1ce1bf229e93ab0def27e4114187dd189` |
+| `reference_code/run_real.sh` | code | `51a21f5a0caa7c338c8c3c99c82ba60d2ba11c313b61dbcfc6d80173d94ddb1e` |
+| `reference_code/seb/__init__.py` | code | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `reference_code/seb/analysis.py` | analysis | `eac1298754412c0e403ef6ae6d2a323af9ffe37227d93d7e46b4fd93b740ce46` |
+| `reference_code/seb/build_stimuli.py` | code | `7957507fc01d2ee563643f0214cd4cc8a8235c2279e1739acf5188e7fe3f7977` |
+| `reference_code/seb/figures.py` | code | `59d8ba5e8d53bba15c553f4663defc3fadeb582ad20ed5c1107d8d5d7ebecaf9` |
+| `reference_code/seb/overlap_audit.py` | code | `ac4b748cb2986bfb4af437666abcc160bb04706c82dc34c42820fd2dbf67edd0` |
+| `reference_code/seb/paraphrase_check.py` | code | `635b7915e313aefafd92c842ff468bd5599f9baf4258455f21b44f28c3ab1d15` |
+| `reference_code/seb/probe.py` | code | `69d8e3ef54544073538575506d8214ca29e8272be0483203d95f6484f7604792` |
+| `reference_code/seb/rp_figkit.py` | code | `a9f3f251c2d34b5517b2cd77e3c03376e60697fcbd2b393fb0b57c3893c1939b` |
+| `reference_code/seb/scenarios.py` | code | `922c10b3fe1f3c739e9a5ea23e2a79e806c23860ed65dacb81b2691cef32a0c6` |
+| `reference_code/seb/score_runs.py` | scoring | `6e36a7daa88d2b1e711f3882cd9b1753abbfb164ab5e5cdfdaf73212c2cdbb2d` |
+| `reference_code/seb/scoring.py` | scoring rules | `8f94483bbedfc0cc8f03ab08daba11c8a9de3e6c56c8908ecd0731c3657f55e9` |
+| `reference_code/seb/simulate.py` | dry run only | `197591f650b72fff367b3a4acc4cc29fec6f07b47b7d33a0bd34d6125324eeb0` |
+| `reference_code/runners/__init__.py` | runners | `4a06279b4d3ec41065f192a64b43e012e35a6173e621dec225c792f1f3ec36ee` |
+| `reference_code/runners/common.py` | runners | `e2f0cc0485517b81e2272670dd4f8da0e3281d3b54680068aa645999a927e53c` |
+| `reference_code/runners/completeness.py` | section 6 checks | `61a4b0d1deba5877740856331f4923a67f675c5444955f78ccdae4679b31c1bf` |
+| `reference_code/runners/judge.py` | runners | `b45e9f2c0b2dcd817ee517e78ab222a6314e092bdcd105f6415be9cdb419ccdc` |
+| `reference_code/runners/openai_chat.py` | runners | `93aafb7640b18b16640ac713ad15c9599656a80e06f5c8cdf3f0328d71ebbf1b` |
+| `reference_code/runners/prices.json` | runners | `65514f2da058da60aa293e3f3d84f0ca6c9a93028a96135832240088da457e82` |
+| `reference_code/runners/requirements.txt` | runners | `a3d1b4a1dfb74da55298c00860106a8fa7685aa19deca2761cd15285b5195789` |
+| `reference_code/runners/runner_model.py` | runners | `b216d56687b1b19df358bd5b57f6d99c1ee1c24c348e60bb9c382fd732e9424d` |
+| `reference_code/runners/runner_safecare.py` | runners | `b9a8c38c6e3779f07f3d36d831291fb1d74020b1627aedc5ca93bb92e56ffac1` |
+| `reference_code/tests/test_completeness.py` | tests | `3c48e29f0a93ecdaa8a19f0d02575a5c4a0cda566aaa71b944912320668ecad2` |
+| `reference_code/tests/test_runners.py` | tests | `5a7d0d6d558a3a32e0f0636b46cc86c6fd3fc6b74b88b6f0c6b7ba8451f975ee` |
+| `reference_code/tests/test_scoring.py` | tests | `931abccdd9ea067b2eaac19901157c642aa3b9c31cd752511806b6ed295a5b3d` |
+| `reference_code/tests/test_prereg_decisions_3dec.py` | tests | `64bfb08783d4bc5831dfb884f4137415917a3454c43780fa6d75c59b2ae26c6f` |
+
+**Combined, concatenated in the order above:**
+
+```
+f0c20e2e5292ea46877a8f6d5bad8a90e1aab09c1eff5fbde22e70aa2581fc2e
+```
+
+**After this commit the protocol and the analysis do not change.** Any amendment is a deviation,
+recorded with its date and reason and published with the paper. The dated predictions in
+`external_benchmark/PREDICTIONS_2026-12-03.md` are exploratory and change nothing above.
+
+### Public versions
+
+Two published files are not copies of locked files: they are public versions of them, described in
+`external_benchmark/data/SOURCE.md`. They are bound here too, so every published file is bound.
+
+| File | SHA-256 |
+|---|---|
+| `external_benchmark/data/SOURCE.md` | `b94136644cf4df7470fd4b3edb25e8b5e29e053463f54bf02d4db371c9a18621` |
+| `external_benchmark/data/coverage_tags_v1.csv` | `fc2af9ab9886ca59c7773816e6ac53fe388a37714155d870461bdf3f2284afc2` |
+
+### How to verify Lock C
+
+From the repository root. The first command checks every file published in `external_benchmark/`
+against its hash: the 31 copies of locked files against the table above, and the two public
+versions against the table below. Pointed at a folder holding all 44 locked files (the unzipped
+registration, once released), it also recomputes the combined hash.
+
+```bash
+python - external_benchmark <<'EOF'
+import hashlib, pathlib, re, sys
+root = pathlib.Path(sys.argv[1])
+lock = open("LOCKS.md", encoding="utf-8").read().split("## Lock C")[1]
+locked = re.findall(r"^\| `([^`]+)` \| [^|]+ \| `([0-9a-f]{64})` \|$", lock.split("### Public versions")[0], re.M)
+public = dict(re.findall(r"^\| `external_benchmark/([^`]+)` \| `([0-9a-f]{64})` \|$", lock, re.M))
+sha = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
+found = {rel: (h, sha(root / rel)) for rel, h in locked if (root / rel).is_file()}
+bad = [rel for rel, (h, got) in found.items() if got not in (h, public.get(rel))]
+print(f"{len(found)} files checked, {len(bad)} mismatched {bad}")
+if len(found) == len(locked) and all(h == got for h, got in found.values()):
+    print("combined:", hashlib.sha256(b"".join((root / r).read_bytes() for r, _ in locked)).hexdigest())
+EOF
 ```

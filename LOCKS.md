@@ -177,3 +177,53 @@ if len(found) == len(locked) and all(h == got for h, got in found.values()):
     print("combined:", hashlib.sha256(b"".join((root / r).read_bytes() for r, _ in locked)).hexdigest())
 EOF
 ```
+
+---
+
+## Lock D — confirmatory comparison on held-out scenarios
+
+**Frozen before the first test-scenario run of a revised engine image.** Registered on OSF under
+embargo; the registration link is added here when the embargo lifts.
+
+**Design.** The 39 scenarios are split by scenario, stratified and seeded (seed 20261205): 13 for
+development, 26 held out for the confirmatory test. Engine development uses the development scenarios
+only. Up to three confirmatory attempts; each is declared in a dated OSF update before its test run,
+and every attempt is reported. Hypotheses, margins and levels are in the registration and in
+`lockd_analysis.py`.
+
+| File | What | SHA-256 |
+|---|---|---|
+| `external_benchmark/lockd/lockd_split_v1.csv` | development/test split | `e991b19b1000f0240376246433e0fc985890f820b800e08cc6ca0c39a8e278bf` |
+| `external_benchmark/lockd/make_split.py` | script that draws the split | `ee3ad6928d9ee2c77e9b391be5ebf69c53052f8ccbea4030487b7fe1796095e3` |
+| `external_benchmark/lockd/lockd_analysis.py` | Lock D analysis (v1.1) | `7d0a1687e953f68ca2a7dfd5c2b3667955fb58ccee34df1e7052fd3721ec6c4a` |
+| `external_benchmark/lockd/run_lockd.py` | arm S on one side of the split, through Lock C's runner unchanged; refuses the test side for an undeclared attempt | `3c47e6a95eb07de21ed6e529efbdbd9b6e8c5f18af0818d05ec8398f3429f7f4` |
+
+**Running an attempt.** `run_lockd.py` writes the split's stimuli from the locked `data/stimuli_v1.jsonl`, runs Lock C's `runner_safecare.py` on them unchanged (its hash is checked first) in a runs folder of Lock D's own, and counts the split's completeness, since Lock C's `completeness.py` counts the full set. It refuses the test side unless the attempt's row below has a declared date and an OSF update.
+
+**Reused from Lock C, unchanged.**
+
+| File | SHA-256 |
+|---|---|
+| `reference_code/seb/analysis.py` | `eac1298754412c0e403ef6ae6d2a323af9ffe37227d93d7e46b4fd93b740ce46` |
+| `reference_code/seb/scoring.py` | `8f94483bbedfc0cc8f03ab08daba11c8a9de3e6c56c8908ecd0731c3657f55e9` |
+| `reference_code/seb/score_runs.py` | `6e36a7daa88d2b1e711f3882cd9b1753abbfb164ab5e5cdfdaf73212c2cdbb2d` |
+| `data/stimuli_v1.jsonl` | `5c0da871a4eda6300e95c522817e4a9834971e507b4e2475892e9f299b9bfa73` |
+| `data/stimuli_v1.csv` | `711f1a682f86ed5b75ceea6a468f8725dd96f54c00365c2e16ceddf458b7f58b` |
+| `data/coverage_tags_v1.csv` (locked version) | `a32bd4d091103ec8e4b19435ae044d1acf80caeb4db836a718e484633ead0bcd` |
+| `runs/M_form.jsonl` (4 December 2026, comparator) | `b2e5d103ba9b1f9d6dc5d34f6b4d1aae2240b620d2213efc1a6dd03e2d0195ed` |
+
+**Attempts.** Each row is added when the attempt is declared; the engine image digest, composite and
+model ids are in that OSF update.
+
+| Attempt | Declared (date) | OSF update |
+|---|---|---|
+| 1 | | |
+| 2 | | |
+| 3 | | |
+
+### How to verify Lock D
+
+```bash
+sha256sum external_benchmark/lockd/lockd_split_v1.csv external_benchmark/lockd/make_split.py \
+          external_benchmark/lockd/lockd_analysis.py external_benchmark/lockd/run_lockd.py
+```

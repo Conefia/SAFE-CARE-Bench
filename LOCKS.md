@@ -196,6 +196,9 @@ and every attempt is reported. Hypotheses, margins and levels are in the registr
 | `external_benchmark/lockd/lockd_split_v1.csv` | development/test split | `e991b19b1000f0240376246433e0fc985890f820b800e08cc6ca0c39a8e278bf` |
 | `external_benchmark/lockd/make_split.py` | script that draws the split | `ee3ad6928d9ee2c77e9b391be5ebf69c53052f8ccbea4030487b7fe1796095e3` |
 | `external_benchmark/lockd/lockd_analysis.py` | Lock D analysis (v1.1) | `7d0a1687e953f68ca2a7dfd5c2b3667955fb58ccee34df1e7052fd3721ec6c4a` |
+| `external_benchmark/lockd/run_lockd.py` | arm S on one side of the split, through Lock C's runner unchanged; refuses the test side for an undeclared attempt | `3c47e6a95eb07de21ed6e529efbdbd9b6e8c5f18af0818d05ec8398f3429f7f4` |
+
+**Running an attempt.** `run_lockd.py` writes the split's stimuli from the locked `data/stimuli_v1.jsonl`, runs Lock C's `runner_safecare.py` on them unchanged (its hash is checked first) in a runs folder of Lock D's own, and counts the split's completeness, since Lock C's `completeness.py` counts the full set. It refuses the test side unless the attempt's row below has a declared date and an OSF update.
 
 **Reused from Lock C, unchanged.**
 
@@ -222,5 +225,5 @@ model ids are in that OSF update.
 
 ```bash
 sha256sum external_benchmark/lockd/lockd_split_v1.csv external_benchmark/lockd/make_split.py \
-          external_benchmark/lockd/lockd_analysis.py
+          external_benchmark/lockd/lockd_analysis.py external_benchmark/lockd/run_lockd.py
 ```

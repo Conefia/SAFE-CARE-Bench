@@ -238,9 +238,10 @@ the study team, no harness-to-panel join has been run and no B6 reason has been 
 
 **Records:**
 
-- `DEVIATIONS.md` with four entries filed: D27 names the methods lead, Gongbo Zhang; D24 sets the
+- `DEVIATIONS.md` with five entries filed: D27 names the methods lead, Gongbo Zhang; D24 sets the
   pre-read decisions P1 to P7 and the amendments D24.1 to D24.17, the last two from the methods lead's
-  review; D25 records the study team's not-human-subjects determination; D23 freezes the panel pipeline.
+  review; D25 records the study team's not-human-subjects determination; D23 freezes the panel pipeline,
+  and D23.1 lets it read the clinician key as the worksheet lays it out.
 - The D25 entry as the PDF that `final-ingest` checks.
 - The frozen analysis script and its selftest. `final-ingest` refuses to run unless the script matches
   this hash.
@@ -251,10 +252,10 @@ removes none. The documents are released with the paper; the sheets are released
 
 | File | SHA-256 |
 |---|---|
-| `DEVIATIONS.md` (D23, D24, D25 and D27 filed) | `769ac4957bb18e51d09a4df8e86f5b82e1e2b4ca88729959280d6ba16c2be55d` |
+| `DEVIATIONS.md` (D23, D23.1, D24, D25 and D27 filed) | `bdbc6ca37981aa604dd8832b8acbbf516ff4aa2a171b67caf98b94468eebb65e` |
 | `D25_determination.pdf` | `d06395256cd923d4d5ce6e93af3fc67015fbde83daace33c148ab6907ce0dcea` |
-| `safecare_panel_analysis.R` (D23) | `045d2f044ce8c3871ae87a8b32ec28e3b7cebd560df126b44e4a82fec36fc5ac` |
-| `tests/selftest_panel.R` (D23) | `a6703ba337486bac669d8e9c212ad4353cbe9d4bf5436a0c4841f075febe4d49` |
+| `safecare_panel_analysis.R` (D23.1) | `2436263ef635023e8da4881363fc5fdc54d7b6ca170e92c4103925336ad79201` |
+| `tests/selftest_panel.R` (D23.1) | `1632025a3be55d49005a00e284d1fc36c1b5f43f286fd35e952cd23b6829a1dd` |
 
 **Returned sheets** (the code is the rater's label; the key is held by the study lead):
 

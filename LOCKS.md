@@ -1,6 +1,6 @@
 # Locks
 
-**Pre-registration record for SAFE-CARE Bench Study 1, and (Lock C) for the external benchmark.**
+**Pre-registration record for SAFE-CARE Bench Study 1 (Locks A, B and E), and for the external benchmark (Locks C and D).**
 
 Each lock freezes a set of documents before the data they govern exists. The documents are hashed with
 SHA-256 and the hashes recorded here. **The commit timestamp on this file is the evidence of ordering**,
@@ -227,3 +227,24 @@ model ids are in that OSF update.
 sha256sum external_benchmark/lockd/lockd_split_v1.csv external_benchmark/lockd/make_split.py \
           external_benchmark/lockd/lockd_analysis.py external_benchmark/lockd/run_lockd.py
 ```
+
+---
+
+## Lock E — Study 1 amendments and the frozen panel pipeline
+
+**Set 14 December 2026, before any returned rating was opened.** All sixteen returned sheets are held unread, no
+harness-to-panel join has been run and no B6 reason has been read.
+
+**Records:** `DEVIATIONS.md` with D27 (methods lead named), D24 (pre-read decisions P1 to P7 and
+amendments D24.1 to D24.17, the last two from the methods lead's review), D25 (the study team's
+not-human-subjects determination) and D23 (the panel pipeline frozen) filed; the D25 entry as the PDF
+that `final-ingest` checks; and the frozen script and its selftest. **Affirms that no element of Lock A
+or Lock B changed.** D24 adds analyses beside the locked ones and removes none. The documents are
+released with the paper.
+
+| File | SHA-256 |
+|---|---|
+| `DEVIATIONS.md` (D23, D24, D25 and D27 filed) | `769ac4957bb18e51d09a4df8e86f5b82e1e2b4ca88729959280d6ba16c2be55d` |
+| `D25_determination.pdf` | `d06395256cd923d4d5ce6e93af3fc67015fbde83daace33c148ab6907ce0dcea` |
+| `safecare_panel_analysis.R` (D23) | `045d2f044ce8c3871ae87a8b32ec28e3b7cebd560df126b44e4a82fec36fc5ac` |
+| `tests/selftest_panel.R` (D23) | `a6703ba337486bac669d8e9c212ad4353cbe9d4bf5436a0c4841f075febe4d49` |

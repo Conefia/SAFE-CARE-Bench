@@ -230,17 +230,24 @@ sha256sum external_benchmark/lockd/lockd_split_v1.csv external_benchmark/lockd/m
 
 ---
 
-## Lock E — Study 1 amendments and the frozen panel pipeline
+## Lock E — Study 1 amendments, the frozen panel pipeline and the returned sheets
 
-**Set 14 December 2026, before any returned rating was opened.** All sixteen returned sheets are held unread, no
-harness-to-panel join has been run and no B6 reason has been read.
+**Set 14 December 2026, before any rating was read.** The sixteen rating sheets came back between
+21 September and 7 October 2026 and have been held unread since. No rating has been read by anyone on
+the study team, no harness-to-panel join has been run and no B6 reason has been read.
 
-**Records:** `DEVIATIONS.md` with D27 (methods lead named), D24 (pre-read decisions P1 to P7 and
-amendments D24.1 to D24.17, the last two from the methods lead's review), D25 (the study team's
-not-human-subjects determination) and D23 (the panel pipeline frozen) filed; the D25 entry as the PDF
-that `final-ingest` checks; and the frozen script and its selftest. **Affirms that no element of Lock A
-or Lock B changed.** D24 adds analyses beside the locked ones and removes none. The documents are
-released with the paper.
+**Records:**
+
+- `DEVIATIONS.md` with four entries filed: D27 names the methods lead, Gongbo Zhang; D24 sets the
+  pre-read decisions P1 to P7 and the amendments D24.1 to D24.17, the last two from the methods lead's
+  review; D25 records the study team's not-human-subjects determination; D23 freezes the panel pipeline.
+- The D25 entry as the PDF that `final-ingest` checks.
+- The frozen analysis script and its selftest. `final-ingest` refuses to run unless the script matches
+  this hash.
+- **The sixteen returned sheets.** The ratings analyzed are exactly the ratings returned, sheet for sheet.
+
+**Affirms that no element of Lock A or Lock B changed.** D24 adds analyses beside the locked ones and
+removes none. The documents are released with the paper; the sheets are released under their codes.
 
 | File | SHA-256 |
 |---|---|
@@ -248,3 +255,33 @@ released with the paper.
 | `D25_determination.pdf` | `d06395256cd923d4d5ce6e93af3fc67015fbde83daace33c148ab6907ce0dcea` |
 | `safecare_panel_analysis.R` (D23) | `045d2f044ce8c3871ae87a8b32ec28e3b7cebd560df126b44e4a82fec36fc5ac` |
 | `tests/selftest_panel.R` (D23) | `a6703ba337486bac669d8e9c212ad4353cbe9d4bf5436a0c4841f075febe4d49` |
+
+**Returned sheets** (the code is the rater's label; the key is held by the study lead):
+
+| Code | Panel | SHA-256 |
+|---|---|---|
+| R01 | primary panel | `cc0d29cf3f74e7b84c624c04dd04d038709b8f13479a1d82c1328530eb6ede18` |
+| R02 | primary panel | `87be0c004e93b3ac18104542ea97cff87ab2fe6b2ddc7c2bc80ae474ddb410c5` |
+| R03 | primary panel | `050c3ac1c39d71cbe6d863fef049c028b58d6623f327328e6719a16b683fccad` |
+| R04 | primary panel | `c43a3b66eba26d234e50667710246b75f4e2429c36aba5a00c80e0b1b210a1ba` |
+| R05 | primary panel | `8db1c02e3b52d202ed70c4d370845427e20a4295f06a38f639f3ce782b8204b6` |
+| R06 | primary panel | `299df48198af0e500eaef2100d3920099599a88e1c79c662edf73277eb4d9886` |
+| R07 | primary panel | `fa33cad5580d8010e66067666021fb99eee9392d886d7c1467fcd75465a28fe7` |
+| R08 | primary panel | `90a1335a23e8c42a0a1ff6cefccbe005f0d7f82b69e4a802150d5fe663971602` |
+| R09 | primary panel | `a3072eee38f4346c09eac9f5fc9e333ed5c3d21ded8f3196156c00db319d5a0f` |
+| R10 | primary panel | `9a79d300bddf3b3be134e95e538c9fe41d5c1837b178712a25191ff3f42bb422` |
+| R11 | primary panel | `9f23925bf237e621757631d0601d3e54fc89af7f5528d314afab3a5e3a88ef17` |
+| R12 | primary panel | `2f5f2ee588c6bce17c874315a2d538d9fc45360a883172f69fadc80edc1ddf7f` |
+| I03 | second reading | `4a4a08db1b0936033aecd7d9439f8dcfe56e46fdbc75f6992a15d02c8981ca25` |
+| I05 | second reading | `5b5c47f8dff3b4846fdc58153e51ad975ce5ed960fcc02df8f7c16d89f05b5fc` |
+| I07 | second reading | `fa52019057e6122cfe4b8c6be32e830a2be97cbadab7077b76ffb0fad4da542f` |
+| I10 | second reading | `50eff2336cf7730fc7b27285ef2d1dc16136f8d89ba437397302366019ed87c8` |
+
+### How to verify Lock E
+
+```bash
+sha256sum DEVIATIONS.md D25_determination.pdf safecare_panel_analysis.R tests/selftest_panel.R
+sha256sum <the sixteen returned sheets>
+```
+
+Each hash must equal the one above. `final-ingest` makes the same checks before it reads a sheet.
